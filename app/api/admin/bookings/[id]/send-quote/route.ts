@@ -113,6 +113,21 @@ export async function POST(
         bookingRef,
         confirmUrl: getBookingConfirmUrl(booking.id),
         driver: driverInfo,
+        vehicleType: booking.vehicle_type ?? undefined,
+        distanceMiles:
+          booking.distance_miles != null ? Number(booking.distance_miles) : undefined,
+        durationMinutes:
+          booking.duration_minutes != null
+            ? Number(booking.duration_minutes)
+            : undefined,
+        estimatedPriceLow:
+          booking.estimated_price_low != null
+            ? Number(booking.estimated_price_low)
+            : undefined,
+        estimatedPriceHigh:
+          booking.estimated_price_high != null
+            ? Number(booking.estimated_price_high)
+            : undefined,
       }),
       replyTo: COMPANY_EMAIL,
     },

@@ -13,6 +13,11 @@ type BookingRow = {
   bags: string;
   notes?: string | null;
   price?: number | null;
+  vehicle_type?: string | null;
+  distance_miles?: number | null;
+  duration_minutes?: number | null;
+  estimated_price_low?: number | null;
+  estimated_price_high?: number | null;
   drivers?: {
     name: string;
     phone: string;
@@ -61,5 +66,18 @@ export function toBookingEmailSummary(
     price: price > 0 ? price : 0,
     bookingRef: booking.id.slice(0, 8).toUpperCase(),
     driver: booking.drivers ? toDriverInfo(booking.drivers) : undefined,
+    vehicleType: booking.vehicle_type ?? undefined,
+    distanceMiles:
+      booking.distance_miles != null ? Number(booking.distance_miles) : undefined,
+    durationMinutes:
+      booking.duration_minutes != null ? Number(booking.duration_minutes) : undefined,
+    estimatedPriceLow:
+      booking.estimated_price_low != null
+        ? Number(booking.estimated_price_low)
+        : undefined,
+    estimatedPriceHigh:
+      booking.estimated_price_high != null
+        ? Number(booking.estimated_price_high)
+        : undefined,
   };
 }

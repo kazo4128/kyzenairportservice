@@ -24,6 +24,12 @@ export interface Booking {
   driver_id?: string;
   price?: number;
   admin_notes?: string;
+  vehicle_type?: string;
+  distance_miles?: number;
+  duration_minutes?: number;
+  estimated_price_low?: number;
+  estimated_price_high?: number;
+  track_bookings_opt_in?: boolean;
   drivers?: Driver;
 }
 

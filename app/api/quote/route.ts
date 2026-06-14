@@ -24,6 +24,12 @@ const quoteSchema = z.object({
   passengers: z.string().min(1),
   bags: z.string().min(1),
   notes: z.string().optional(),
+  vehicleType: z.enum(["sedan", "suv", "sprinter"]).optional(),
+  distanceMiles: z.number().optional(),
+  durationMinutes: z.number().optional(),
+  estimatedPriceLow: z.number().optional(),
+  estimatedPriceHigh: z.number().optional(),
+  trackBookingsOptIn: z.boolean().optional(),
   type: z.literal("quote").optional(),
 });
 
@@ -105,6 +111,12 @@ export async function POST(request: NextRequest) {
         passengers: data.passengers,
         bags: data.bags,
         notes: data.notes || null,
+        vehicle_type: data.vehicleType || null,
+        distance_miles: data.distanceMiles ?? null,
+        duration_minutes: data.durationMinutes ?? null,
+        estimated_price_low: data.estimatedPriceLow ?? null,
+        estimated_price_high: data.estimatedPriceHigh ?? null,
+        track_bookings_opt_in: data.trackBookingsOptIn ?? false,
       });
 
       if (dbError) {

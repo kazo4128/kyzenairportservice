@@ -36,7 +36,13 @@ create table if not exists bookings (
   notes text,
   driver_id uuid references drivers(id) on delete set null,
   price numeric(10,2),
-  admin_notes text
+  admin_notes text,
+  vehicle_type text,
+  distance_miles numeric(8,2),
+  duration_minutes integer,
+  estimated_price_low numeric(10,2),
+  estimated_price_high numeric(10,2),
+  track_bookings_opt_in boolean default false
 );
 
 -- Index for faster queries

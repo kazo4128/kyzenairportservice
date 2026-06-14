@@ -44,3 +44,5 @@ vercel-env-production.txt
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+.vercel

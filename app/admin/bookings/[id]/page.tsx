@@ -325,6 +325,54 @@ export default function BookingDetailPage({
                   );
                 })}
               </div>
+              {(booking.vehicle_type ||
+                booking.distance_miles ||
+                booking.estimated_price_low) && (
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-2 border-t border-silver-700/20">
+                  {booking.vehicle_type && (
+                    <div>
+                      <p className="text-xs text-silver-600 uppercase tracking-wider mb-0.5">
+                        Vehicle
+                      </p>
+                      <p className="text-sm text-cream capitalize">
+                        {booking.vehicle_type}
+                      </p>
+                    </div>
+                  )}
+                  {booking.distance_miles != null && (
+                    <div>
+                      <p className="text-xs text-silver-600 uppercase tracking-wider mb-0.5">
+                        Distance
+                      </p>
+                      <p className="text-sm text-cream">
+                        {booking.distance_miles} mi
+                      </p>
+                    </div>
+                  )}
+                  {booking.duration_minutes != null && (
+                    <div>
+                      <p className="text-xs text-silver-600 uppercase tracking-wider mb-0.5">
+                        Est. Time
+                      </p>
+                      <p className="text-sm text-cream">
+                        {booking.duration_minutes} min
+                      </p>
+                    </div>
+                  )}
+                  {booking.estimated_price_low != null &&
+                    booking.estimated_price_high != null && (
+                      <div className="sm:col-span-3">
+                        <p className="text-xs text-silver-600 uppercase tracking-wider mb-0.5">
+                          Customer Est. Range
+                        </p>
+                        <p className="text-sm text-gold">
+                          ${booking.estimated_price_low} – $
+                          {booking.estimated_price_high}
+                        </p>
+                      </div>
+                    )}
+                </div>
+              )}
               {booking.notes && (
                 <div className="flex items-start gap-3 pt-2 border-t border-silver-700/20">
                   <FileText className="h-4 w-4 text-silver-600 mt-0.5 shrink-0" />
