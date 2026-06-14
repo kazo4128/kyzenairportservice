@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+@theme {
+  /* ── Brand Colors ── */
+  --color-obsidian: #080808;
+  --color-obsidian-800: #111111;
+  --color-obsidian-700: #1a1a1a;
+  --color-navy: #0d1b2a;
+  --color-navy-800: #0f2035;
+  --color-navy-700: #152843;
+  --color-navy-600: #1e3352;
+  --color-navy-500: #264566;
+  --color-gold: #c9a96e;
+  --color-gold-400: #d4b882;
+  --color-gold-500: #cbb175;
+  --color-gold-600: #a8834a;
+  --color-gold-700: #876538;
+  --color-silver: #a8b2c1;
+  --color-silver-300: #c8d0db;
+  --color-silver-400: #b8c2d0;
+  --color-silver-600: #6b7585;
+  --color-silver-700: #4a5566;
+  --color-cream: #fafafa;
+
+  /* ── Typography ── */
+  --font-heading: var(--font-cormorant);
+  --font-sans: var(--font-inter);
+
+  /* ── Custom Animations ── */
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-marquee-reverse: marquee-reverse 40s linear infinite;
+  --animate-fade-up: fade-up 0.7s ease-out forwards;
+  --animate-fade-in: fade-in 0.6s ease-out forwards;
+  --animate-shimmer: shimmer 2s ease-in-out infinite;
+
+  /* ── Shadows ── */
+  --shadow-gold: 0 0 30px rgba(201, 169, 110, 0.15);
+  --shadow-gold-sm: 0 0 15px rgba(201, 169, 110, 0.1);
+  --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+/* ── Keyframe Animations ── */
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes marquee-reverse {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0%); }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes shimmer {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+/* ── Base Styles ── */
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: #080808;
+  color: #fafafa;
+  font-family: var(--font-inter), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+/* ── Custom Scrollbar ── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #080808;
+}
+::-webkit-scrollbar-thumb {
+  background: #c9a96e;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #d4b882;
+}
+
+/* ── Selection ── */
+::selection {
+  background-color: rgba(201, 169, 110, 0.25);
+  color: #fafafa;
+}
+
+/* ── Glassmorphism utility ── */
+.glass {
+  background: rgba(13, 27, 42, 0.6);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(201, 169, 110, 0.12);
+}
+
+.glass-dark {
+  background: rgba(8, 8, 8, 0.75);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(168, 178, 193, 0.1);
+}
+
+/* ── Gold gradient text ── */
+.text-gradient-gold {
+  background: linear-gradient(135deg, #c9a96e 0%, #d4b882 50%, #a8834a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ── Gold accent line ── */
+.gold-line {
+  width: 60px;
+  height: 2px;
+  background: linear-gradient(90deg, #c9a96e, #d4b882);
+}
+
+/* ── Focus ring ── */
+*:focus-visible {
+  outline: 2px solid #c9a96e;
+  outline-offset: 2px;
+}
+
+/* ── Marquee pause on hover ── */
+.marquee-container:hover .marquee-track {
+  animation-play-state: paused;
+}
